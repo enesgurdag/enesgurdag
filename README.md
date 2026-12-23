@@ -34,3 +34,32 @@
 </p>
 
 </details>
+
+
+### Project portfolio
+
+🔒 marks projects with private source code.
+
+| Simulation & AR | What it does | Built with |
+| :--- | :--- | :--- |
+| 🔒 **Safe Drive VR Istanbul** | Drive through Istanbul in a VR or desktop simulation with force feedback on a Logitech G29 wheel. | Unity, C# |
+| 🔒 **Safe Drive Simulator** | Practice maintaining a safe following distance with a keyboard or steering wheel. | Unity, C# |
+| 🔒 **Kuyumcu AR** | Try on virtual necklaces and bracelets that follow your movements. | Unity, C#, AR |
+| 🔒 **Tower Crane Simulator** | Practice operating a tower crane in a simulated 3D environment. | Unity, C# |
+
+| Games & apps | What it does | Built with |
+| :--- | :--- | :--- |
+| **[FormaVita](https://github.com/enesgurdag/formavita-app)** | Manage appointments, client notes and payments in one mobile app. | React Native, Expo, TypeScript |
+| 🔒 **KCalCenter** | A marketplace that connects clients in Türkiye with dietitians through web and mobile apps. | Next.js, NestJS, React Native |
+| 🔒 **Save the Queen** | A pixel art adventure that turns a personalized rescue mission into a gift. | Godot, GDScript |
+| **[Mini Golf](https://github.com/enesgurdag/bitirme_projesi)** | A university capstone exploring ball physics and course design across multiple levels. | Unity |
+| 🔒 **Start-Up Project** | An early prototype for a cross-platform app built with a shared Flutter codebase. | Flutter, Dart |
+
+| Websites | What it does | Built with |
+| :--- | :--- | :--- |
+| 🔒 **enesgurdag.com** | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
+| 🔒 **AMORCADE Games** | The website introduces Save the Queen and explains how to personalize the game. | Next.js, TypeScript |
+| 🔒 **dytcanangurdag.com** | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
+| **[GitHub Pages](https://github.com/enesgurdag/enesgurdag.github.io)** | An early website with dedicated About and Contact pages. | HTML, CSS, PHP |
+
+<sub>[Profile source](https://github.com/enesgurdag/enesgurdag) · Markdown and SVG</sub>
