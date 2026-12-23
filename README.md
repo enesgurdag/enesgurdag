@@ -1,19 +1,19 @@
-<h1 align="center"><a href="https://enesgurdag.com"><img src="https://enesgurdag.com/mark.svg" alt="EG" height="31" align="absmiddle" /></a>&nbsp; <a href="https://enesgurdag.com">enesgurdag.com ↗</a></h1>
+# Hi 👋, I'm Enes Gürdağ
 
-<p align="center"><strong>Enes Gürdağ</strong> · Software Engineer &amp; Development Lead at ALYA LABS · Istanbul, Türkiye</p>
-
-<p align="center">
-  <a href="https://enesgurdag.com/#simulasyon"><img src="https://enesgurdag.com/backgrounds/simulation.webp" alt="Driving simulation" width="32.7%" /></a>
-  <a href="https://enesgurdag.com/#uzmanliklar"><img src="https://enesgurdag.com/backgrounds/vr.webp" alt="Virtual reality" width="32.7%" /></a>
-  <a href="https://enesgurdag.com/#oyun"><img src="https://enesgurdag.com/backgrounds/game.webp" alt="Game development" width="32.7%" /></a>
-</p>
-
-<p align="center"><a href="https://enesgurdag.com/#projeler"><strong>Explore my projects</strong></a> &nbsp; · &nbsp; <a href="https://enesgurdag.com/#web">Websites</a> &nbsp; · &nbsp; <a href="https://enesgurdag.com/#mobil">Mobile apps</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/in/enesgurdag/">LinkedIn</a></p>
+### Software Engineer & Development Lead at ALYA LABS · Istanbul, Türkiye
 
 - 🚗 I’m building **Safe Drive VR Istanbul** in Unity for desktop and VR.
 - 🎮 My game projects include **mini golf in Unity** and **Save the Queen**, a pixel art game for iOS.
 - 📱 I use **TypeScript, React, and React Native** to build web and mobile apps. See [FormaVita](https://github.com/enesgurdag/formavita-app) on GitHub.
 - 🧠 I use **prompt engineering** to turn driving scenarios into test cases for the simulator.
+
+<p><a href="https://enesgurdag.com"><img src="https://enesgurdag.com/mark.svg" alt="EG" height="19" align="absmiddle" /></a>&nbsp; Visit my official website, <strong><a href="https://enesgurdag.com">enesgurdag.com</a></strong>, to explore my projects and try my interactive 3D demos.</p>
+
+<p>
+  <a href="https://enesgurdag.com/#simulasyon"><img src="https://enesgurdag.com/backgrounds/simulation.webp" alt="Driving simulation" width="21%" /></a>
+  <a href="https://enesgurdag.com/#uzmanliklar"><img src="https://enesgurdag.com/backgrounds/vr.webp" alt="Virtual reality" width="21%" /></a>
+  <a href="https://enesgurdag.com/#oyun"><img src="https://enesgurdag.com/backgrounds/game.webp" alt="Game development" width="21%" /></a>
+</p>
 
 ### Connect with me
 
