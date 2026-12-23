@@ -6,7 +6,7 @@
 
 - 🚗 I’m building a **Unity driving simulator** set in Istanbul for desktop and VR.
 - 🎮 My game projects include **mini golf in Unity** and a **pixel art game for iOS**.
-- 📱 I use **TypeScript, React, and React Native** to build web and mobile apps.
+- 📱 I use **TypeScript, React, and React Native** to build web and mobile apps. See [FormaVita](https://github.com/enesgurdag/formavita-app) on GitHub.
 - 🧠 I use **prompt engineering** to turn driving scenarios into test cases for the simulator.
 - 👨‍💻 Explore my work at **[enesgurdag.com](https://enesgurdag.com)** or reach me on **[LinkedIn](https://www.linkedin.com/in/enesgurdag/)**.
 
@@ -18,7 +18,19 @@
 
 <img src="https://skillicons.dev/icons?i=cs" alt="C#" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=unity" alt="Unity" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=godot" alt="Godot" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=react" alt="React and React Native" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=threejs" alt="Three.js" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=html" alt="HTML5" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=css" alt="CSS" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=flutter" alt="Flutter" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=git" alt="Git" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=github" alt="GitHub" width="40" height="40" />
 
+### GitHub activity across public and private repositories
+
+<p>
+  <img align="top" src="./languages.svg" alt="Primary languages on 23 Dec 2026 across 12 repositories — TypeScript 5, C# 4, GDScript 1, C++ 1, HTML 1" width="39%" />
+  <img align="top" src="https://streak-stats.demolab.com/?user=enesgurdag&amp;ring=2F80ED&amp;fire=F97316&amp;currStreakLabel=2F80ED" alt="Total contributions and current and longest contribution streaks" width="58.5%" />
+</p>
+
+<details>
+<summary>Public repositories only · GitHub stats and languages by code size</summary>
+
 <p>
   <img align="top" src="https://github-readme-stats.vercel.app/api/top-langs?username=enesgurdag&amp;layout=compact&amp;locale=en&amp;card_width=330" alt="Most used languages in my public repositories" width="40%" />
   <img align="top" src="https://github-readme-stats.vercel.app/api?username=enesgurdag&amp;show_icons=true&amp;locale=en&amp;custom_title=Enes%20G%C3%BCrda%C4%9F%E2%80%99s%20GitHub%20Stats&amp;card_width=475" alt="Enes Gürdağ’s GitHub stats" width="58%" />
 </p>
+
+</details>
