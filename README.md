@@ -2,9 +2,9 @@
 
 ### Software Engineer & Development Lead at ALYA LABS · Istanbul, Türkiye
 
-- 🚗 I’m building **Safe Drive VR Istanbul** in Unity for desktop and VR.
-- 🎮 My game projects include **mini golf in Unity** and **Save the Queen**, a pixel art game for iOS.
-- 📱 I use **TypeScript, React, and React Native** to build web and mobile apps. See [FormaVita](https://github.com/enesgurdag/formavita-app) on GitHub.
+- 🚗 I developed **Safe Drive VR Istanbul** for desktop and VR, and **Tower Crane Simulator** for operator training.
+- 🎮 I built **Mini Golf** in Unity and **Save the Queen** in Godot. Save the Queen turns a personal story into a playable iOS game.
+- 📱 **KCalCenter** and **[FormaVita](https://github.com/enesgurdag/formavita-app)** are complete and awaiting launch.
 - 🧠 I use **prompt engineering** to turn driving scenarios into test cases for the simulator.
 
 <p><a href="https://enesgurdag.com"><img src="https://enesgurdag.com/mark.svg" alt="EG" height="19" align="absmiddle" /></a>&nbsp; Visit my official website, <strong><a href="https://enesgurdag.com">enesgurdag.com</a></strong>, to explore my projects and try my interactive 3D demos.</p>
@@ -45,7 +45,7 @@
 
 ### Project portfolio
 
-🔒 marks projects with private source code.
+All 12 projects are complete. Both simulators and both games are in active use. 🔒 marks projects with private source code.
 
 | Simulation & AR | What it does | Built with |
 | :--- | :--- | :--- |
@@ -55,17 +55,17 @@
 
 | Games & apps | What it does | Built with |
 | :--- | :--- | :--- |
-| **[FormaVita](https://github.com/enesgurdag/formavita-app)** | Manage appointments, client notes and payments in one mobile app. | React Native, Expo, TypeScript |
-| 🔒 **KCalCenter** | A marketplace that connects clients in Türkiye with dietitians through web and mobile apps. | Next.js, NestJS, React Native |
+| **[FormaVita](https://github.com/enesgurdag/formavita-app)** | A mobile app for appointments, client notes and payments. **Awaiting launch.** | React Native, Expo, TypeScript |
+| 🔒 **KCalCenter** | A web and mobile platform for finding dietitians in Türkiye. **Awaiting launch.** | Next.js, NestJS, React Native |
 | 🔒 **Save the Queen** | A pixel art adventure that turns a personalized rescue mission into a gift. | Godot, GDScript |
 | **[Mini Golf](https://github.com/enesgurdag/bitirme_projesi)** | A university capstone exploring ball physics and course design across multiple levels. | Unity |
-| 🔒 **Start-Up Project** | An early prototype for a cross-platform app built with a shared Flutter codebase. | Flutter, Dart |
+| 🔒 **Start-Up Project** | A completed cross-platform prototype built from a shared Flutter codebase. | Flutter, Dart |
 
 | Websites | What it does | Built with |
 | :--- | :--- | :--- |
 | 🔒 **enesgurdag.com** | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
 | 🔒 **AMORCADE Games** | The website introduces Save the Queen and explains how to personalize the game. | Next.js, TypeScript |
 | 🔒 **dytcanangurdag.com** | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
-| **[GitHub Pages](https://github.com/enesgurdag/enesgurdag.github.io)** | An early website with dedicated About and Contact pages. | HTML, CSS, PHP |
+| **[GitHub Pages](https://github.com/enesgurdag/enesgurdag.github.io)** | An educational site about fast charging for electric vehicles, with a station map link. | HTML, CSS, PHP |
 
 <sub>[Profile source](https://github.com/enesgurdag/enesgurdag) · Markdown and SVG</sub>
