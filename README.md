@@ -1,16 +1,23 @@
-# Hi 👋, I'm Enes Gürdağ
+<h1 align="center"><a href="https://enesgurdag.com"><img src="https://enesgurdag.com/mark.svg" alt="EG" height="31" align="absmiddle" /></a>&nbsp; <a href="https://enesgurdag.com">enesgurdag.com ↗</a></h1>
 
-### Software Engineer & Development Lead at ALYA LABS · Istanbul, Türkiye
+<p align="center"><strong>Enes Gürdağ</strong> · Software Engineer &amp; Development Lead at ALYA LABS · Istanbul, Türkiye</p>
 
-![Profile views](https://komarev.com/ghpvc/?username=enesgurdag&label=Profile%20views&color=0e75b6&style=flat)
+<p align="center">
+  <a href="https://enesgurdag.com/#simulasyon"><img src="https://enesgurdag.com/backgrounds/simulation.webp" alt="Driving simulation" width="32.7%" /></a>
+  <a href="https://enesgurdag.com/#uzmanliklar"><img src="https://enesgurdag.com/backgrounds/vr.webp" alt="Virtual reality" width="32.7%" /></a>
+  <a href="https://enesgurdag.com/#oyun"><img src="https://enesgurdag.com/backgrounds/game.webp" alt="Game development" width="32.7%" /></a>
+</p>
 
-- 🚗 I’m building a **Unity driving simulator** set in Istanbul for desktop and VR.
-- 🎮 My game projects include **mini golf in Unity** and a **pixel art game for iOS**.
+<p align="center"><a href="https://enesgurdag.com/#projeler"><strong>Explore my projects</strong></a> &nbsp; · &nbsp; <a href="https://enesgurdag.com/#web">Websites</a> &nbsp; · &nbsp; <a href="https://enesgurdag.com/#mobil">Mobile apps</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/in/enesgurdag/">LinkedIn</a></p>
+
+- 🚗 I’m building **Safe Drive VR Istanbul** in Unity for desktop and VR.
+- 🎮 My game projects include **mini golf in Unity** and **Save the Queen**, a pixel art game for iOS.
 - 📱 I use **TypeScript, React, and React Native** to build web and mobile apps. See [FormaVita](https://github.com/enesgurdag/formavita-app) on GitHub.
 - 🧠 I use **prompt engineering** to turn driving scenarios into test cases for the simulator.
-- 👨‍💻 Explore my work at **[enesgurdag.com](https://enesgurdag.com)** or reach me on **[LinkedIn](https://www.linkedin.com/in/enesgurdag/)**.
 
 ### Connect with me
+
+![Profile views](https://komarev.com/ghpvc/?username=enesgurdag&label=Profile%20views&color=0e75b6&style=flat)
 
 <a href="https://github.com/enesgurdag"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg" alt="GitHub" height="30" width="40" /></a> <a href="https://www.linkedin.com/in/enesgurdag/"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="LinkedIn" height="30" width="40" /></a> <a href="https://www.instagram.com/enesgurdag/"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="Instagram" height="30" width="40" /></a>
 
@@ -43,7 +50,6 @@
 | Simulation & AR | What it does | Built with |
 | :--- | :--- | :--- |
 | 🔒 **Safe Drive VR Istanbul** | Drive through Istanbul in a VR or desktop simulation with force feedback on a Logitech G29 wheel. | Unity, C# |
-| 🔒 **Safe Drive Simulator** | Practice maintaining a safe following distance with a keyboard or steering wheel. | Unity, C# |
 | 🔒 **Kuyumcu AR** | Try on virtual necklaces and bracelets that follow your movements. | Unity, C#, AR |
 | 🔒 **Tower Crane Simulator** | Practice operating a tower crane in a simulated 3D environment. | Unity, C# |
 
