@@ -1,16 +1,24 @@
-## Hi there 👋
+# Hi 👋, I'm Enes Gürdağ
 
-<!--
-**enesgurdag/enesgurdag** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### Software Engineer & Development Lead at ALYA LABS · Istanbul, Türkiye
 
-Here are some ideas to get you started:
+![Profile views](https://komarev.com/ghpvc/?username=enesgurdag&label=Profile%20views&color=0e75b6&style=flat)
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- 🚗 I’m building a **Unity driving simulator** set in Istanbul for desktop and VR.
+- 🎮 My game projects include **mini golf in Unity** and a **pixel art game for iOS**.
+- 📱 I use **TypeScript, React, and React Native** to build web and mobile apps.
+- 🧠 I use **prompt engineering** to turn driving scenarios into test cases for the simulator.
+- 👨‍💻 Explore my work at **[enesgurdag.com](https://enesgurdag.com)** or reach me on **[LinkedIn](https://www.linkedin.com/in/enesgurdag/)**.
+
+### Connect with me
+
+<a href="https://github.com/enesgurdag"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg" alt="GitHub" height="30" width="40" /></a> <a href="https://www.linkedin.com/in/enesgurdag/"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="LinkedIn" height="30" width="40" /></a> <a href="https://www.instagram.com/enesgurdag/"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="Instagram" height="30" width="40" /></a>
+
+### Languages and tools
+
+<img src="https://skillicons.dev/icons?i=cs" alt="C#" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=unity" alt="Unity" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=godot" alt="Godot" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=react" alt="React and React Native" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=threejs" alt="Three.js" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=html" alt="HTML5" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=css" alt="CSS" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=flutter" alt="Flutter" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=git" alt="Git" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=github" alt="GitHub" width="40" height="40" />
+
+<p>
+  <img align="top" src="https://github-readme-stats.vercel.app/api/top-langs?username=enesgurdag&amp;layout=compact&amp;locale=en&amp;card_width=330" alt="Most used languages in my public repositories" width="40%" />
+  <img align="top" src="https://github-readme-stats.vercel.app/api?username=enesgurdag&amp;show_icons=true&amp;locale=en&amp;custom_title=Enes%20G%C3%BCrda%C4%9F%E2%80%99s%20GitHub%20Stats&amp;card_width=475" alt="Enes Gürdağ’s GitHub stats" width="58%" />
+</p>
