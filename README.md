@@ -30,12 +30,26 @@
 
 <!-- portfolio:begin -->
 <p>
-  <img src="./activity/overview.svg?v=89533c7342c3774b1d2fa9d6" alt="Latest push · JoyLava · 26 Dec 2026 at 11:40 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
+  <img src="./activity/overview.svg?v=bf287d08c3e89ba5d03bf1fb" alt="Latest update · JoyLava · 26 Dec 2026 at 11:40 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
 </p>
+<!-- project:drive:54987619690e0dc2beb460a7 -->
+<!-- project:ar:2ebc61c6ac308da1f67743d5 -->
+<!-- project:crane:4f2d02946a1e1d0e4291ec98 -->
+<!-- project:tahud:8021d63fc50a451921de8da5 -->
+<!-- project:formavita:f33ca4ec173ee804466270b4 -->
+<!-- project:kcal:3626bd810da7c50d28845dfb -->
+<!-- project:queen:65518b8ee2ea8f29cf8811bc -->
+<!-- project:golf:b4b244a95210b300d7f874ba -->
+<!-- project:startup:1a7b84c9dcf82fc4ef84d1e1 -->
+<!-- project:joylava:98ab57019a4218bc977f51ea -->
+<!-- project:portfolio:68b0aac21339d2a96261fa82 -->
+<!-- project:amorcade:b0a8ee857480daf946eb13cf -->
+<!-- project:dietitian:ca2f4290878dc76d56d4435f -->
+<!-- project:pages:704bac14aebd3318b51f7d14 -->
 <!-- portfolio:end -->
 
 <p>
-  <img align="top" src="./languages.svg" alt="Primary languages on 26 Dec 2026 across 14 repositories — TypeScript 6, C# 4, Kotlin 1, GDScript 1, C++ 1, HTML 1" width="39%" />
+  <img align="top" src="./languages.svg?v=74846e717ccededaa27f9435" alt="Primary languages · 14 repositories · 6 languages · TypeScript 6, C# 4, Kotlin 1, GDScript 1, C++ 1, HTML 1" width="39%" />
   <img align="top" src="https://streak-stats.demolab.com/?user=enesgurdag&amp;ring=2F80ED&amp;fire=F97316&amp;currStreakLabel=2F80ED" alt="Total contributions and current and longest contribution streaks" width="58.5%" />
 </p>
 
@@ -52,7 +66,10 @@
 
 ### Project portfolio
 
-Of these 14 projects, 12 are complete. JoyLava is in public preview and TAHUD is an Android prototype. Both simulators and both games are in active use. 🔒 marks projects with private source code.
+I’ve completed 12 of the 14 featured projects. JoyLava is in public preview and TAHUD is an Android prototype. Both simulators and both games are in active use. 🔒 marks projects with private source code.
+
+<!-- repositories:begin -->
+<!-- repositories:end -->
 
 | Simulation & AR | What it does | Built with |
 | :--- | :--- | :--- |
