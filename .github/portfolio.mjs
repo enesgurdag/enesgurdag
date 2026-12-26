@@ -21,17 +21,15 @@ const projects = [
   ["dietitian","dytcanangurdag.com","3bdccbd01acc82373b327b8c"],
   ["pages","GitHub Pages","4dcca5a47f2c246fe38e2413"]
 ];
-const publicKeys = new Set(['formavita','golf','pages']);
 const hash = text => createHash('sha256').update(text).digest('hex').slice(0,24);
 
 // One request per 100 repos. Keep only the push time for allowlisted projects.
 async function fetchTimes(token) {
   const wanted = new Map(projects.map(([key,,id]) => [id,key]));
   const times = new Map();
-  const path = token ? 'user/repos?affiliation=owner' : 'users/enesgurdag/repos?type=owner';
+  const path = 'user/repos?affiliation=owner';
   const headers = {Accept:'application/vnd.github+json', 'User-Agent':'enesgurdag-portfolio'};
-  const auth = token || process.env.PUBLIC_TOKEN;
-  if (auth) headers.Authorization = 'Bearer '+auth;
+  headers.Authorization = 'Bearer '+token;
   for (let page=1; ; page++) {
     const url = 'https://api.github.com/'+path+'&per_page=100&page='+page;
     const response = await fetch(url, {headers, redirect:'error', signal:AbortSignal.timeout(20000)});
@@ -39,14 +37,14 @@ async function fetchTimes(token) {
     const batch = await response.json();
     for (const repo of batch) {
       const key = wanted.get(hash(repo.full_name.toLowerCase()));
-      if (!key || (!token && !publicKeys.has(key))) continue;
+      if (!key) continue;
       const timestamp = Date.parse(repo.pushed_at);
       if (Number.isFinite(timestamp)) times.set(key, timestamp);
     }
     if (batch.length < 100 || times.size===projects.length) break;
   }
   for (const [key,name] of projects) {
-    if ((token || publicKeys.has(key)) && !times.has(key)) {
+    if (!times.has(key)) {
       throw Error('Missing metadata for '+name+'. Retaining the last complete profile.');
     }
   }
@@ -74,27 +72,27 @@ const svg = (w,h,title,body) => [
 
 function badge(p,latest) {
   const accent = latest ? '#6df4cd' : '#91bfff';
-  return svg(150,44,p.alt,[
-    rect(0,0,150,44,9,latest ? '#093b3a' : '#122443'),
-    clock(18,22,accent),
-    text(35,17,p.date,13,700,'#f8fbff'),
-    text(35,34,p.time+'  ·  UTC+3',12,600,accent)
+  return svg(135,44,p.alt,[
+    rect(0,0,135,44,9,latest ? '#093b3a' : '#122443'),
+    clock(16,22,accent),
+    text(31,18,p.date,14,700,'#f8fbff'),
+    text(31,35,p.time+' · UTC+3',13,600,accent)
   ]);
 }
 
-function panel(sorted,active,partial) {
+function panel(sorted,active) {
   const top = sorted[0];
   const count = sorted.length;
   const label = 'Last updated · '+top.name+' · '+top.date+' at '+top.time+' (Istanbul)';
   const barWidth = 340/count;
   const cap = 'letter-spacing="1.9"';
   const end = 'text-anchor="end"';
-  const rowStep = sorted.length < 5 ? 67 : 45;
+  const rowStep = 45;
   const rows = sorted.slice(1,5).flatMap((p,i) => {
     const y=91+rowStep*i;
     return [
       dot(473,y-6,5,['#78d6ff','#93b7ff','#adabff','#b5a0ff'][i]),
-      text(491,y,p.name,p.name.length>19?17:18,600,'#f1f6ff'),
+      text(491,y,p.name,p.name.length>18?16:18,600,'#f1f6ff'),
       text(867,y,p.date,16,500,'#bfd0eb',end),
       text(953,y,p.time,17,600,'#e3edff',end),
       i<Math.min(3,count-2) ? rect(491,y+16,463,1,0,'#293d5c') : ''
@@ -118,22 +116,21 @@ function panel(sorted,active,partial) {
     text(466,48,'RECENT PUSHES',15,700,'#91c0ff',cap),
     text(953,48,'Istanbul  ·  UTC+3',15,500,'#bacde8',end),
     rect(473,85,1,rowStep*Math.min(count-2,3),0,'#36496d'),...rows,
-    partial ? text(953,255,'Private projects last checked 26 Dec 2026',13,500,'#aac5ed',end) : ''
   ]);
 }
 
-function render(readme, times, now, partial=false) {
+function render(readme, times, now) {
+  assert.equal(times.size,projects.length,'Incomplete metadata. Keeping previous activity.');
   const sorted = projects.map(([key,name]) => {
     const ms = times.get(key);
-    if (ms === undefined) return null;
     assert(Number.isFinite(ms) && ms <= now+60000, 'Invalid timestamp for '+name);
     const date = dateFormat.format(ms), time = clockFormat.format(ms);
     return {key,name,ms,date,time,alt:'Last updated '+date+' at '+time+' (UTC+3)'};
-  }).filter(Boolean).sort((a,b)=>b.ms-a.ms);
+  }).sort((a,b)=>b.ms-a.ms);
   assert(sorted.length, 'No push times available');
   const files = new Map();
   const active = sorted.filter(p=>day(p.ms)>=day(now)-6).length;
-  const card = panel(sorted,active,partial);
+  const card = panel(sorted,active);
   files.set('activity/overview.svg',card);
   const top = sorted[0];
   const alt = 'Latest push · '+top.name+' · '+top.date+' at '+top.time+' (UTC+3). '+active+' of '+sorted.length+' projects updated in the last seven days.';
@@ -181,11 +178,12 @@ function check(readme) {
   assert(md.includes('7 of '+projects.length+' projects'));
   assert.equal(md.split('<!-- portfolio:begin -->').length,2);
   assert.equal(first.size,projects.length+2);
+  assert.throws(()=>render(md,new Map(),now),/Incomplete metadata/);
   sample.set('tahud',now+1000);
   const changed = render(md,sample,now+1000);
   assert(changed.get('README.md').includes('Latest push · TAHUD'));
   assert.equal(first.get('activity/ar.svg'),changed.get('activity/ar.svg'));
-  assert.throws(()=>render(md.replace('| 🔒 **TAHUD**','| 🔒 **Missing**'),sample,now));
+  assert.throws(()=>render(md.replaceAll('**TAHUD**','**Missing**'),sample,now));
   console.log('Verified time zone, weekly window, reruns, changed project, and table integrity.');
 }
 
@@ -193,32 +191,12 @@ const original = readFileSync('README.md','utf8');
 check(original);
 if (!process.argv.includes('--test')) {
   const token = process.env.PORTFOLIO_TOKEN;
-  if (!token && original.includes('./activity/drive.svg') && !original.includes('<!-- portfolio:snapshot -->')) {
+  if (!token) {
     throw Error('The metadata token is missing. Keeping the last full snapshot.');
   }
   const times = await fetchTimes(token);
-  const liveCount = times.size;
-  // Initial private push times verified in GitHub's activity UI. Never overwrite
-  // a connected profile with the bootstrap snapshot if credentials disappear.
-  if (!token) {
-    const snapshot = {
-        "drive": "2026-12-21T18:51:54Z",
-        "ar": "2026-11-18T21:15:13Z",
-        "crane": "2026-11-01T10:23:48Z",
-        "tahud": "2026-12-25T21:21:41Z",
-        "kcal": "2026-09-19T19:08:20Z",
-        "queen": "2026-12-23T11:53:39Z",
-        "startup": "2023-03-25T22:28:02Z",
-        "joylava": "2026-12-26T08:26:47Z",
-        "portfolio": "2026-12-26T08:20:21Z",
-        "amorcade": "2026-12-22T13:28:18Z",
-        "dietitian": "2026-09-07T09:33:06Z"
-    };
-    for (const [key,time] of Object.entries(snapshot)) times.set(key,Date.parse(time));
-  }
-  const output = render(original,times,Date.now(),!token);
-  if (!token) output.set('README.md',output.get('README.md').replace('<!-- portfolio:begin -->','<!-- portfolio:begin --><!-- portfolio:snapshot -->'));
+  const output = render(original,times,Date.now());
   mkdirSync('activity',{recursive:true});
   for (const [path,data] of output) writeFileSync(path,data);
-  console.log('Read GitHub push times for '+liveCount+' portfolio projects.');
+  console.log('Read GitHub push times for '+times.size+' portfolio projects.');
 }
