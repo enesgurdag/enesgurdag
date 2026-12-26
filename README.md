@@ -5,6 +5,7 @@
 - 🚗 I developed **Safe Drive VR Istanbul** for desktop and VR, and **Tower Crane Simulator** for operator training.
 - 🎮 I built **Mini Golf** in Unity and **Save the Queen** in Godot. Save the Queen turns a personal story into a playable iOS game.
 - 📱 **KCalCenter** and **[FormaVita](https://github.com/enesgurdag/formavita-app)** are complete and awaiting launch.
+- 🛠️ I’m building **[JoyLava](https://joylava.com/tr)**, a multilingual PC game storefront, and **TAHUD**, a Kotlin prototype for logging meals with an Android camera.
 - 🧠 I use **prompt engineering** to turn driving scenarios into test cases for the simulator.
 
 <p><a href="https://enesgurdag.com"><img src="https://enesgurdag.com/mark.svg" alt="EG" height="19" align="absmiddle" /></a>&nbsp; Visit my official website, <strong><a href="https://enesgurdag.com">enesgurdag.com</a></strong>, to explore my projects and try my interactive 3D demos.</p>
@@ -23,12 +24,12 @@
 
 ### Languages and tools
 
-<img src="https://skillicons.dev/icons?i=cs" alt="C#" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=unity" alt="Unity" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=godot" alt="Godot" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=react" alt="React and React Native" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=threejs" alt="Three.js" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=html" alt="HTML5" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=css" alt="CSS" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=flutter" alt="Flutter" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=git" alt="Git" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=github" alt="GitHub" width="40" height="40" />
+<img src="https://skillicons.dev/icons?i=cs" alt="C#" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=unity" alt="Unity" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=godot" alt="Godot" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=react" alt="React and React Native" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=threejs" alt="Three.js" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=html" alt="HTML5" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=css" alt="CSS" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=kotlin" alt="Kotlin" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=nextjs" alt="Next.js" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=supabase" alt="Supabase" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=flutter" alt="Flutter" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=git" alt="Git" width="40" height="40" /> <img src="https://skillicons.dev/icons?i=github" alt="GitHub" width="40" height="40" />
 
 ### GitHub activity across public and private repositories
 
 <p>
-  <img align="top" src="./languages.svg" alt="Primary languages on 23 Dec 2026 across 12 repositories — TypeScript 5, C# 4, GDScript 1, C++ 1, HTML 1" width="39%" />
+  <img align="top" src="./languages.svg" alt="Primary languages on 26 Dec 2026 across 14 repositories — TypeScript 6, C# 4, Kotlin 1, GDScript 1, C++ 1, HTML 1" width="39%" />
   <img align="top" src="https://streak-stats.demolab.com/?user=enesgurdag&amp;ring=2F80ED&amp;fire=F97316&amp;currStreakLabel=2F80ED" alt="Total contributions and current and longest contribution streaks" width="58.5%" />
 </p>
 
@@ -45,7 +46,7 @@
 
 ### Project portfolio
 
-All 12 projects are complete. Both simulators and both games are in active use. 🔒 marks projects with private source code.
+Of these 14 projects, 12 are complete. JoyLava is in public preview and TAHUD is an Android prototype. Both simulators and both games are in active use. 🔒 marks projects with private source code.
 
 | Simulation & AR | What it does | Built with |
 | :--- | :--- | :--- |
@@ -55,6 +56,7 @@ All 12 projects are complete. Both simulators and both games are in active use. 
 
 | Games & apps | What it does | Built with |
 | :--- | :--- | :--- |
+| 🔒 **TAHUD** | An Android meal tracking prototype with a live camera preview and tested permission flows. Food recognition is in development. | Kotlin, Jetpack Compose, CameraX |
 | **[FormaVita](https://github.com/enesgurdag/formavita-app)** | A mobile app for appointments, client notes and payments. **Awaiting launch.** | React Native, Expo, TypeScript |
 | 🔒 **KCalCenter** | A web and mobile platform for finding dietitians in Türkiye. **Awaiting launch.** | Next.js, NestJS, React Native |
 | 🔒 **Save the Queen** | A pixel art adventure that turns a personalized rescue mission into a gift. | Godot, GDScript |
@@ -63,6 +65,7 @@ All 12 projects are complete. Both simulators and both games are in active use. 
 
 | Websites | What it does | Built with |
 | :--- | :--- | :--- |
+| 🔒 **[JoyLava](https://joylava.com/tr)** | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
 | 🔒 **enesgurdag.com** | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
 | 🔒 **AMORCADE Games** | The website introduces Save the Queen and explains how to personalize the game. | Next.js, TypeScript |
 | 🔒 **dytcanangurdag.com** | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
