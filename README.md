@@ -30,7 +30,7 @@
 
 <!-- portfolio:begin -->
 <p>
-  <img src="./activity/overview.svg?v=bf287d08c3e89ba5d03bf1fb" alt="Latest update · JoyLava · 26 Dec 2026 at 11:40 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
+  <img src="./activity/overview.svg?v=90d7088ff40c3d97b49a712a" alt="Latest update · JoyLava · 26 Dec 2026 at 14:53 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
 </p>
 <!-- project:drive:54987619690e0dc2beb460a7 -->
 <!-- project:ar:2ebc61c6ac308da1f67743d5 -->
@@ -88,8 +88,8 @@ I’ve completed 12 of the 14 featured projects. JoyLava is in public preview an
 
 | Websites | What it does | Built with |
 | :--- | :--- | :--- |
-| 🔒 **[JoyLava](https://joylava.com/tr)**<br><img src="./activity/joylava.svg?v=42aa76681e6396d5bff185ca" alt="Last updated 26 Dec 2026 at 11:40 (UTC+3)" title="Last updated 26 Dec 2026 at 11:40 (UTC+3)" width="135" /> | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
-| 🔒 **enesgurdag.com**<br><img src="./activity/portfolio.svg?v=f344c34819952db4936702dd" alt="Last updated 26 Dec 2026 at 11:20 (UTC+3)" title="Last updated 26 Dec 2026 at 11:20 (UTC+3)" width="135" /> | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
+| 🔒 **[JoyLava](https://joylava.com/tr)**<br><img src="./activity/joylava.svg?v=b70f96a5e46575434150cc88" alt="Last updated 26 Dec 2026 at 14:53 (UTC+3)" title="Last updated 26 Dec 2026 at 14:53 (UTC+3)" width="135" /> | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
+| 🔒 **enesgurdag.com**<br><img src="./activity/portfolio.svg?v=f040483798609b22621aaea5" alt="Last updated 26 Dec 2026 at 13:52 (UTC+3)" title="Last updated 26 Dec 2026 at 13:52 (UTC+3)" width="135" /> | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
 | 🔒 **AMORCADE Games**<br><img src="./activity/amorcade.svg?v=eccf7583c2ecff3458706637" alt="Last updated 22 Dec 2026 at 16:28 (UTC+3)" title="Last updated 22 Dec 2026 at 16:28 (UTC+3)" width="135" /> | The website introduces Save the Queen and explains how to personalize the game. | Next.js, TypeScript |
 | 🔒 **dytcanangurdag.com**<br><img src="./activity/dietitian.svg?v=f2a76fdfc30addfcf12e9861" alt="Last updated 07 Sept 2026 at 12:33 (UTC+3)" title="Last updated 07 Sept 2026 at 12:33 (UTC+3)" width="135" /> | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
 | **[GitHub Pages](https://github.com/enesgurdag/enesgurdag.github.io)**<br><img src="./activity/pages.svg?v=733923b3675aa35c88ce15ee" alt="Last updated 14 May 2020 at 02:25 (UTC+3)" title="Last updated 14 May 2020 at 02:25 (UTC+3)" width="135" /> | An educational site about fast charging for electric vehicles, with a station map link. | HTML, CSS, PHP |
