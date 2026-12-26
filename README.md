@@ -28,9 +28,9 @@
 
 ### GitHub activity across public and private repositories
 
-<!-- portfolio:begin --><!-- portfolio:snapshot -->
+<!-- portfolio:begin -->
 <p>
-  <img src="./activity/overview.svg?v=8006efdd89318fff30db4b6f" alt="Latest push · JoyLava · 26 Dec 2026 at 11:26 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
+  <img src="./activity/overview.svg?v=ffc9673923875274152c22f4" alt="Latest push · JoyLava · 26 Dec 2026 at 11:26 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
 </p>
 <!-- portfolio:end -->
 
