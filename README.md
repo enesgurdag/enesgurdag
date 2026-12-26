@@ -28,6 +28,12 @@
 
 ### GitHub activity across public and private repositories
 
+<!-- portfolio:begin --><!-- portfolio:snapshot -->
+<p>
+  <img src="./activity/overview.svg?v=8006efdd89318fff30db4b6f" alt="Latest push · JoyLava · 26 Dec 2026 at 11:26 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
+</p>
+<!-- portfolio:end -->
+
 <p>
   <img align="top" src="./languages.svg" alt="Primary languages on 26 Dec 2026 across 14 repositories — TypeScript 6, C# 4, Kotlin 1, GDScript 1, C++ 1, HTML 1" width="39%" />
   <img align="top" src="https://streak-stats.demolab.com/?user=enesgurdag&amp;ring=2F80ED&amp;fire=F97316&amp;currStreakLabel=2F80ED" alt="Total contributions and current and longest contribution streaks" width="58.5%" />
@@ -50,25 +56,25 @@ Of these 14 projects, 12 are complete. JoyLava is in public preview and TAHUD is
 
 | Simulation & AR | What it does | Built with |
 | :--- | :--- | :--- |
-| 🔒 **Safe Drive VR Istanbul** | Drive through Istanbul in a VR or desktop simulation with force feedback on a Logitech G29 wheel. | Unity, C# |
-| 🔒 **Kuyumcu AR** | Try on virtual necklaces and bracelets that follow your movements. | Unity, C#, AR |
-| 🔒 **Tower Crane Simulator** | Practice operating a tower crane in a simulated 3D environment. | Unity, C# |
+| 🔒 **Safe Drive VR Istanbul**<br><img src="./activity/drive.svg?v=66fc16365a2f3cd40051cd54" alt="Last updated 21 Dec 2026 at 21:51 (UTC+3)" title="Last updated 21 Dec 2026 at 21:51 (UTC+3)" width="135" /> | Drive through Istanbul in a VR or desktop simulation with force feedback on a Logitech G29 wheel. | Unity, C# |
+| 🔒 **Kuyumcu AR**<br><img src="./activity/ar.svg?v=5bc765b89f184f06c483443f" alt="Last updated 19 Nov 2026 at 00:15 (UTC+3)" title="Last updated 19 Nov 2026 at 00:15 (UTC+3)" width="135" /> | Try on virtual necklaces and bracelets that follow your movements. | Unity, C#, AR |
+| 🔒 **Tower Crane Simulator**<br><img src="./activity/crane.svg?v=b39d6b5d5dacaa1a878e08c7" alt="Last updated 01 Nov 2026 at 13:23 (UTC+3)" title="Last updated 01 Nov 2026 at 13:23 (UTC+3)" width="135" /> | Practice operating a tower crane in a simulated 3D environment. | Unity, C# |
 
 | Games & apps | What it does | Built with |
 | :--- | :--- | :--- |
-| 🔒 **TAHUD** | An Android meal tracking prototype with a live camera preview and tested permission flows. Food recognition is in development. | Kotlin, Jetpack Compose, CameraX |
-| **[FormaVita](https://github.com/enesgurdag/formavita-app)** | A mobile app for appointments, client notes and payments. **Awaiting launch.** | React Native, Expo, TypeScript |
-| 🔒 **KCalCenter** | A web and mobile platform for finding dietitians in Türkiye. **Awaiting launch.** | Next.js, NestJS, React Native |
-| 🔒 **Save the Queen** | A pixel art adventure that turns a personalized rescue mission into a gift. | Godot, GDScript |
-| **[Mini Golf](https://github.com/enesgurdag/bitirme_projesi)** | A university capstone exploring ball physics and course design across multiple levels. | Unity |
-| 🔒 **Start-Up Project** | A completed cross-platform prototype built from a shared Flutter codebase. | Flutter, Dart |
+| 🔒 **TAHUD**<br><img src="./activity/tahud.svg?v=de4873fd35404b0332c7fc5f" alt="Last updated 26 Dec 2026 at 00:21 (UTC+3)" title="Last updated 26 Dec 2026 at 00:21 (UTC+3)" width="135" /> | An Android meal tracking prototype with a live camera preview and tested permission flows. Food recognition is in development. | Kotlin, Jetpack Compose, CameraX |
+| **[FormaVita](https://github.com/enesgurdag/formavita-app)**<br><img src="./activity/formavita.svg?v=6b3f1c67799dcc937f4d9388" alt="Last updated 10 Sept 2026 at 19:33 (UTC+3)" title="Last updated 10 Sept 2026 at 19:33 (UTC+3)" width="135" /> | A mobile app for appointments, client notes and payments. **Awaiting launch.** | React Native, Expo, TypeScript |
+| 🔒 **KCalCenter**<br><img src="./activity/kcal.svg?v=1e02c45536914e063a8670e4" alt="Last updated 19 Sept 2026 at 22:08 (UTC+3)" title="Last updated 19 Sept 2026 at 22:08 (UTC+3)" width="135" /> | A web and mobile platform for finding dietitians in Türkiye. **Awaiting launch.** | Next.js, NestJS, React Native |
+| 🔒 **Save the Queen**<br><img src="./activity/queen.svg?v=bac837e0c30cd2a333b194db" alt="Last updated 23 Dec 2026 at 14:53 (UTC+3)" title="Last updated 23 Dec 2026 at 14:53 (UTC+3)" width="135" /> | A pixel art adventure that turns a personalized rescue mission into a gift. | Godot, GDScript |
+| **[Mini Golf](https://github.com/enesgurdag/bitirme_projesi)**<br><img src="./activity/golf.svg?v=a804eb0c3e8c3b28a9f7b011" alt="Last updated 26 Nov 2023 at 17:36 (UTC+3)" title="Last updated 26 Nov 2023 at 17:36 (UTC+3)" width="135" /> | A university capstone exploring ball physics and course design across multiple levels. | Unity |
+| 🔒 **Start-Up Project**<br><img src="./activity/startup.svg?v=24b8b02ecbf6bc1a8bf9f661" alt="Last updated 26 Mar 2023 at 01:28 (UTC+3)" title="Last updated 26 Mar 2023 at 01:28 (UTC+3)" width="135" /> | A completed cross-platform prototype built from a shared Flutter codebase. | Flutter, Dart |
 
 | Websites | What it does | Built with |
 | :--- | :--- | :--- |
-| 🔒 **[JoyLava](https://joylava.com/tr)** | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
-| 🔒 **enesgurdag.com** | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
-| 🔒 **AMORCADE Games** | The website introduces Save the Queen and explains how to personalize the game. | Next.js, TypeScript |
-| 🔒 **dytcanangurdag.com** | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
-| **[GitHub Pages](https://github.com/enesgurdag/enesgurdag.github.io)** | An educational site about fast charging for electric vehicles, with a station map link. | HTML, CSS, PHP |
+| 🔒 **[JoyLava](https://joylava.com/tr)**<br><img src="./activity/joylava.svg?v=d22aec95152bf60d2a3a9e77" alt="Last updated 26 Dec 2026 at 11:26 (UTC+3)" title="Last updated 26 Dec 2026 at 11:26 (UTC+3)" width="135" /> | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
+| 🔒 **enesgurdag.com**<br><img src="./activity/portfolio.svg?v=8c144e1481c4c813083083a1" alt="Last updated 26 Dec 2026 at 11:20 (UTC+3)" title="Last updated 26 Dec 2026 at 11:20 (UTC+3)" width="135" /> | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
+| 🔒 **AMORCADE Games**<br><img src="./activity/amorcade.svg?v=8f6c16b91c70874faa8660d0" alt="Last updated 22 Dec 2026 at 16:28 (UTC+3)" title="Last updated 22 Dec 2026 at 16:28 (UTC+3)" width="135" /> | The website introduces Save the Queen and explains how to personalize the game. | Next.js, TypeScript |
+| 🔒 **dytcanangurdag.com**<br><img src="./activity/dietitian.svg?v=75f2b3fe820703944092da03" alt="Last updated 07 Sept 2026 at 12:33 (UTC+3)" title="Last updated 07 Sept 2026 at 12:33 (UTC+3)" width="135" /> | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
+| **[GitHub Pages](https://github.com/enesgurdag/enesgurdag.github.io)**<br><img src="./activity/pages.svg?v=cb80b866ec4b4ac1e16e3424" alt="Last updated 14 May 2020 at 02:25 (UTC+3)" title="Last updated 14 May 2020 at 02:25 (UTC+3)" width="135" /> | An educational site about fast charging for electric vehicles, with a station map link. | HTML, CSS, PHP |
 
 <sub>[Profile source](https://github.com/enesgurdag/enesgurdag) · Markdown and SVG</sub>
