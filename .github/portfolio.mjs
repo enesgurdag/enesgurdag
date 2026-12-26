@@ -118,12 +118,11 @@ function panel(sorted,active,partial) {
     text(466,48,'RECENT PUSHES',15,700,'#91c0ff',cap),
     text(953,48,'Istanbul  ·  UTC+3',15,500,'#bacde8',end),
     rect(473,85,1,rowStep*Math.min(count-2,3),0,'#36496d'),...rows,
-    partial ? text(953,255,'Public repositories only',13,500,'#aac5ed',end) : ''
+    partial ? text(953,255,'Private projects last checked 26 Dec 2026',13,500,'#aac5ed',end) : ''
   ]);
 }
 
-function render(readme, times, now) {
-  const partial = times.size < projects.length;
+function render(readme, times, now, partial=false) {
   const sorted = projects.map(([key,name]) => {
     const ms = times.get(key);
     if (ms === undefined) return null;
@@ -186,7 +185,7 @@ function check(readme) {
   const changed = render(md,sample,now+1000);
   assert(changed.get('README.md').includes('Latest push · TAHUD'));
   assert.equal(first.get('activity/ar.svg'),changed.get('activity/ar.svg'));
-  assert.throws(()=>render(md.replace('**TAHUD**','**Missing**'),sample,now));
+  assert.throws(()=>render(md.replace('| 🔒 **TAHUD**','| 🔒 **Missing**'),sample,now));
   console.log('Verified time zone, weekly window, reruns, changed project, and table integrity.');
 }
 
@@ -194,12 +193,32 @@ const original = readFileSync('README.md','utf8');
 check(original);
 if (!process.argv.includes('--test')) {
   const token = process.env.PORTFOLIO_TOKEN;
-  if (!token && original.includes('./activity/drive.svg')) {
+  if (!token && original.includes('./activity/drive.svg') && !original.includes('<!-- portfolio:snapshot -->')) {
     throw Error('The metadata token is missing. Keeping the last full snapshot.');
   }
   const times = await fetchTimes(token);
-  const output = render(original,times,Date.now());
+  const liveCount = times.size;
+  // Initial private push times verified in GitHub's activity UI. Never overwrite
+  // a connected profile with the bootstrap snapshot if credentials disappear.
+  if (!token) {
+    const snapshot = {
+        "drive": "2026-12-21T18:51:54Z",
+        "ar": "2026-11-18T21:15:13Z",
+        "crane": "2026-11-01T10:23:48Z",
+        "tahud": "2026-12-25T21:21:41Z",
+        "kcal": "2026-09-19T19:08:20Z",
+        "queen": "2026-12-23T11:53:39Z",
+        "startup": "2023-03-25T22:28:02Z",
+        "joylava": "2026-12-26T08:26:47Z",
+        "portfolio": "2026-12-26T08:20:21Z",
+        "amorcade": "2026-12-22T13:28:18Z",
+        "dietitian": "2026-09-07T09:33:06Z"
+    };
+    for (const [key,time] of Object.entries(snapshot)) times.set(key,Date.parse(time));
+  }
+  const output = render(original,times,Date.now(),!token);
+  if (!token) output.set('README.md',output.get('README.md').replace('<!-- portfolio:begin -->','<!-- portfolio:begin --><!-- portfolio:snapshot -->'));
   mkdirSync('activity',{recursive:true});
   for (const [path,data] of output) writeFileSync(path,data);
-  console.log('Read GitHub push times for '+times.size+' portfolio projects.');
+  console.log('Read GitHub push times for '+liveCount+' portfolio projects.');
 }
