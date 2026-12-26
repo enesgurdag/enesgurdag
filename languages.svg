@@ -1,38 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="330" height="195" viewBox="0 0 330 195" role="img" aria-labelledby="title desc">
   <title id="title">Primary languages by repository</title>
-  <desc id="desc">12 public and private repositories with a detected language on 23 Dec 2026. TypeScript 5, C# 4, GDScript 1, C++ 1, HTML 1.</desc>
+  <desc id="desc">14 public and private repositories with a detected language on 26 Dec 2026. TypeScript 6, C# 4, Kotlin 1, GDScript 1, C++ 1, HTML 1.</desc>
   <rect x="0.5" y="0.5" width="329" height="194" rx="5" fill="#fff" stroke="#e4e2e2"/>
   <g font-family="-apple-system, Segoe UI, Arial, sans-serif" fill="#24292f" font-size="13">
     <text x="21" y="30" font-size="18" font-weight="700" fill="#2f80ed">Primary languages</text>
-    <text x="21" y="50" font-size="12" fill="#57606a">12 repositories · 23 Dec 2026</text>
-    <g transform="translate(21 76)">
+    <text x="21" y="50" font-size="12" fill="#57606a">14 repositories · 26 Dec 2026</text>
+    <g transform="translate(21 72)">
       <text font-weight="600">TypeScript</text>
       <rect x="86" y="-9" width="160" height="8" rx="4" fill="#edf1f6"/>
       <rect x="86" y="-9" width="160" height="8" rx="4" fill="#3178C6"/>
-      <text x="286" text-anchor="end" font-weight="600">5</text>
+      <text x="286" text-anchor="end" font-weight="600">6</text>
     </g>
-    <g transform="translate(21 100)">
+    <g transform="translate(21 93)">
       <text font-weight="600">C#</text>
       <rect x="86" y="-9" width="160" height="8" rx="4" fill="#edf1f6"/>
-      <rect x="86" y="-9" width="128" height="8" rx="4" fill="#239346"/>
+      <rect x="86" y="-9" width="107" height="8" rx="4" fill="#239346"/>
       <text x="286" text-anchor="end" font-weight="600">4</text>
     </g>
-    <g transform="translate(21 124)">
+    <g transform="translate(21 114)">
+      <text font-weight="600">Kotlin</text>
+      <rect x="86" y="-9" width="160" height="8" rx="4" fill="#edf1f6"/>
+      <rect x="86" y="-9" width="27" height="8" rx="4" fill="#8957E5"/>
+      <text x="286" text-anchor="end" font-weight="600">1</text>
+    </g>
+    <g transform="translate(21 135)">
       <text font-weight="600">GDScript</text>
       <rect x="86" y="-9" width="160" height="8" rx="4" fill="#edf1f6"/>
-      <rect x="86" y="-9" width="32" height="8" rx="4" fill="#485C90"/>
+      <rect x="86" y="-9" width="27" height="8" rx="4" fill="#485C90"/>
       <text x="286" text-anchor="end" font-weight="600">1</text>
     </g>
-    <g transform="translate(21 148)">
+    <g transform="translate(21 156)">
       <text font-weight="600">C++</text>
       <rect x="86" y="-9" width="160" height="8" rx="4" fill="#edf1f6"/>
-      <rect x="86" y="-9" width="32" height="8" rx="4" fill="#DB4883"/>
+      <rect x="86" y="-9" width="27" height="8" rx="4" fill="#DB4883"/>
       <text x="286" text-anchor="end" font-weight="600">1</text>
     </g>
-    <g transform="translate(21 172)">
+    <g transform="translate(21 177)">
       <text font-weight="600">HTML</text>
       <rect x="86" y="-9" width="160" height="8" rx="4" fill="#edf1f6"/>
-      <rect x="86" y="-9" width="32" height="8" rx="4" fill="#E34C26"/>
+      <rect x="86" y="-9" width="27" height="8" rx="4" fill="#E34C26"/>
       <text x="286" text-anchor="end" font-weight="600">1</text>
     </g>
   </g>
