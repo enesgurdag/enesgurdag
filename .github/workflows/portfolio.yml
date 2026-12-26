@@ -36,7 +36,6 @@ jobs:
       - name: Read push times and draw the project cards
         env:
           PORTFOLIO_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
-          PUBLIC_TOKEN: ${{ github.token }}
         run: node .github/portfolio.mjs
 
       - name: Check the SVGs and README links
@@ -47,7 +46,9 @@ jobs:
           import xml.etree.ElementTree as ET
           md = Path('README.md').read_text()
           images = re.findall(r'src="[.]/(activity/[a-z]+[.]svg)[?]v=', md)
-          assert len(images) in (4, 15) and len(set(images)) == len(images)
+          rows = [line for line in md.splitlines() if line.startswith('| ') and 'src="./activity/' in line]
+          assert len(rows) >= 14 and all(line.count('src="./activity/') == 1 for line in rows)
+          assert 'activity/overview.svg' in images and len(images) == len(set(images)) == len(rows)+1
           for image in images:
               assert ET.parse(image).getroot().tag == '{http://www.w3.org/2000/svg}svg'
           print(f'Validated {len(images)} images')
