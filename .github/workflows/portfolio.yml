@@ -33,7 +33,7 @@ jobs:
           node --version
           node .github/portfolio.mjs --test
 
-      - name: Read push times and draw the project cards
+      - name: Discover repositories and draw the activity and language cards
         env:
           PORTFOLIO_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
         run: node .github/portfolio.mjs
@@ -45,10 +45,12 @@ jobs:
           import re
           import xml.etree.ElementTree as ET
           md = Path('README.md').read_text()
-          images = re.findall(r'src="[.]/(activity/[a-z]+[.]svg)[?]v=', md)
+          images = re.findall(r'src="[.]/(activity/[a-z0-9-]+[.]svg)[?]v=', md)
           rows = [line for line in md.splitlines() if line.startswith('| ') and 'src="./activity/' in line]
-          assert len(rows) >= 14 and all(line.count('src="./activity/') == 1 for line in rows)
+          assert rows and all(line.count('src="./activity/') == 1 for line in rows)
           assert 'activity/overview.svg' in images and len(images) == len(set(images)) == len(rows)+1
+          assert md.count('src="./languages.svg') == 1
+          images.append('languages.svg')
           for image in images:
               assert ET.parse(image).getroot().tag == '{http://www.w3.org/2000/svg}svg'
           print(f'Validated {len(images)} images')
@@ -58,12 +60,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- README.md activity/*.svg
+          git add -A -- README.md languages.svg activity/
           if git diff --cached --quiet; then
             echo 'Already current. No commit needed.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh portfolio activity from GitHub push times'
+          git commit -m 'Sync GitHub projects, activity and primary languages'
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
