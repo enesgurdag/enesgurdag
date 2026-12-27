@@ -1,0 +1,150 @@
+name: Refresh public GitHub Stats
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/github-stats.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '24 3 * * *'
+
+# Use GitHub's temporary repository token. No personal tokens or external actions.
+permissions:
+  contents: write
+  issues: read
+  pull-requests: read
+
+# Serialize with the other generator that also updates the profile README.
+concurrency:
+  group: portfolio-activity
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    if: github.repository == 'enesgurdag/enesgurdag' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the latest profile
+        run: |
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --depth=1 origin refs/heads/main
+          git checkout --quiet --detach FETCH_HEAD
+
+      - name: Build and validate the public card
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, subprocess
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          readme = Path('README.md')
+          target = Path('github-stats.svg')
+          text = readme.read_bytes().decode('utf-8')
+          # Match only the original stats endpoint or this workflow's own output.
+          pattern = re.compile(r'(<img\b[^>]*?\bsrc=")(?:https://github-readme-stats\.vercel\.app/api\?username=enesgurdag(?:&[^"]*)?|\./github-stats\.svg\?v=[a-f0-9]{24})(".*?\balt="Enes Gürdağ’s GitHub stats"[^>]*>)')
+          if len(pattern.findall(text)) != 1:
+              raise SystemExit('Expected exactly one Stats card. No changes made.')
+
+          query = """
+          query($after: String) {
+            user(login:"enesgurdag") {
+              contributionsCollection { totalCommitContributions }
+              pullRequests(first:1) { totalCount }
+              issues(first:1) { totalCount }
+              repositoriesContributedTo(first:1, contributionTypes:[COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
+              repositories(first:100, after:$after, ownerAffiliations:[OWNER], privacy:PUBLIC, isFork:false) {
+                nodes { isPrivate isFork stargazerCount }
+                pageInfo { hasNextPage endCursor }
+              }
+            }
+          }"""
+          def count(value):
+              if type(value) is not int or value < 0:
+                  raise ValueError('A GitHub count was missing or invalid.')
+              return value
+
+          stars = 0
+          cursor = None
+          seen = set()
+          while True:
+              payload = {'query':query, 'variables':{'after':cursor}}
+              result = json.loads(subprocess.check_output(
+                  ['gh','api','graphql','--input','-'], input=json.dumps(payload).encode(), timeout=45))
+              if result.get('errors') or not result.get('data',{}).get('user'):
+                  raise SystemExit('Incomplete GitHub API result. Keeping the existing card.')
+              user = result['data']['user']
+              repos = user['repositories']
+              if not repos['nodes']:
+                  raise SystemExit('Empty repository page. Keeping the existing card.')
+              for repo in repos['nodes']:
+                  if repo['isPrivate'] is not False or repo['isFork'] is not False:
+                      raise SystemExit('Unexpected repository visibility.')
+                  stars += count(repo['stargazerCount'])
+              page = repos['pageInfo']
+              if page['hasNextPage'] is False:
+                  break
+              cursor = page['endCursor']
+              if page['hasNextPage'] is not True or not cursor or cursor in seen:
+                  raise SystemExit('Incomplete GitHub pagination.')
+              seen.add(cursor)
+
+          rows = [
+              ('Stars earned', stars),
+              ('Commits in the past year', count(user['contributionsCollection']['totalCommitContributions'])),
+              ('Pull requests', count(user['pullRequests']['totalCount'])),
+              ('Issues opened', count(user['issues']['totalCount'])),
+              ('Repositories contributed to', count(user['repositoriesContributedTo']['totalCount'])),
+          ]
+          icons = [
+              'M8 1 10 5.6 15 6.2 11.3 9.6 12.3 14.6 8 12.1 3.7 14.6 4.7 9.6 1 6.2 6 5.6Z',
+              'M1 8H4 M12 8H15 M12 8A4 4 0 1 1 4 8A4 4 0 1 1 12 8Z',
+              'M3 5V11 M5 3A2 2 0 1 1 1 3A2 2 0 1 1 5 3Z M5 13A2 2 0 1 1 1 13A2 2 0 1 1 5 13Z M8 4H11Q13 4 13 6V11 M10 2 8 4 10 6 M15 13A2 2 0 1 1 11 13A2 2 0 1 1 15 13Z',
+              'M14.5 8A6.5 6.5 0 1 1 1.5 8A6.5 6.5 0 1 1 14.5 8Z M8 6.5V9.5 M6.5 8H9.5',
+              'M4 1H14V13H4Q2 13 2 11V3Q2 1 4 1Z M2 11Q2 9 4 9H14 M6 12V15 M5 4H9',
+          ]
+          title = 'Enes Gürdağ’s GitHub Stats'
+          desc = ' · '.join(f'{label} {n:,}' for label, n in rows)
+          parts = [
+              '<svg xmlns="http://www.w3.org/2000/svg" width="475" height="165" viewBox="0 0 475 165" role="img" aria-labelledby="heading description">',
+              f'<title id="heading">{title}</title><desc id="description">{desc}</desc>',
+              '<rect x=".5" y=".5" width="474" height="164" rx="5" fill="#fff" stroke="#e4e2e2"/>',
+              '<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="600" font-size="14" fill="#24292f">',
+              f'<text x="22" y="32" font-size="18" font-weight="700" fill="#2f80ed">{title}</text>',
+          ]
+          for i, (label, n) in enumerate(rows):
+              y = 59 + i * 22
+              parts += [
+                  f'<path transform="translate(22 {y-13})" d="{icons[i]}" fill="none" stroke="#2675d7" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>',
+                  f'<text x="49" y="{y}">{label}</text>',
+                  f'<text x="451" y="{y}" text-anchor="end" font-weight="700">{n:,}</text>',
+              ]
+          data = ('\n'.join(parts + ['</g></svg>',''])).encode('utf-8')
+          ET.fromstring(data)
+          tag = hashlib.sha256(data).hexdigest()[:24]
+          new = pattern.sub(lambda m: m[1] + './github-stats.svg?v=' + tag + m[2], text)
+          if target.is_symlink() or readme.is_symlink():
+              raise SystemExit('Refusing to write through a symbolic link.')
+          if target.exists() and './github-stats.svg?v=' not in text:
+              raise SystemExit('A different stats file already exists. No changes made.')
+          target.write_bytes(data)
+          readme.write_bytes(new.encode('utf-8'))
+          PY
+
+      - name: Publish only the card and its README reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- README.md github-stats.svg
+          if git diff --cached --quiet; then
+            echo 'The card is current.'
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public GitHub Stats on the profile'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
