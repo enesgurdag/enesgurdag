@@ -30,7 +30,7 @@
 
 <!-- portfolio:begin -->
 <p>
-  <img src="./activity/overview.svg?v=8ad048fb7456c683060be8c4" alt="Latest update · TAHUD · 28 Dec 2026 at 02:06 (UTC+3). 5 of 14 projects updated in the last seven days." width="98.5%" />
+  <img src="./activity/overview.svg?v=939e83fc4b35b1d544d0a5fd" alt="Latest update · JoyLava · 28 Dec 2026 at 09:55 (UTC+3). 5 of 14 projects updated in the last seven days." width="98.5%" />
 </p>
 <!-- project:drive:54987619690e0dc2beb460a7 -->
 <!-- project:ar:2ebc61c6ac308da1f67743d5 -->
@@ -79,7 +79,7 @@ I’ve completed 12 of the 14 featured projects. JoyLava is in public preview an
 
 | Games & apps | What it does | Built with |
 | :--- | :--- | :--- |
-| 🔒 **TAHUD**<br><img src="./activity/tahud.svg?v=7b49abcc840da55de01e4749" alt="Last updated 28 Dec 2026 at 02:06 (UTC+3)" title="Last updated 28 Dec 2026 at 02:06 (UTC+3)" width="135" /> | An Android meal tracking prototype with a live camera preview and tested permission flows. Food recognition is in development. | Kotlin, Jetpack Compose, CameraX |
+| 🔒 **TAHUD**<br><img src="./activity/tahud.svg?v=7343427098df72d0862d808a" alt="Last updated 28 Dec 2026 at 02:06 (UTC+3)" title="Last updated 28 Dec 2026 at 02:06 (UTC+3)" width="135" /> | An Android meal tracking prototype with a live camera preview and tested permission flows. Food recognition is in development. | Kotlin, Jetpack Compose, CameraX |
 | **[FormaVita](https://github.com/enesgurdag/formavita-app)**<br><img src="./activity/formavita.svg?v=637a0d4d9a49d9a8fba36ab9" alt="Last updated 10 Sept 2026 at 19:33 (UTC+3)" title="Last updated 10 Sept 2026 at 19:33 (UTC+3)" width="135" /> | A mobile app for appointments, client notes and payments. **Awaiting launch.** | React Native, Expo, TypeScript |
 | 🔒 **KCalCenter**<br><img src="./activity/kcal.svg?v=f4bd0f858026f609c32bf37f" alt="Last updated 19 Sept 2026 at 22:08 (UTC+3)" title="Last updated 19 Sept 2026 at 22:08 (UTC+3)" width="135" /> | A web and mobile platform for finding dietitians in Türkiye. **Awaiting launch.** | Next.js, NestJS, React Native |
 | 🔒 **Save the Queen**<br><img src="./activity/queen.svg?v=16b559fef0f235031f1f30de" alt="Last updated 23 Dec 2026 at 14:53 (UTC+3)" title="Last updated 23 Dec 2026 at 14:53 (UTC+3)" width="135" /> | A pixel art adventure that turns a personalized rescue mission into a gift. | Godot, GDScript |
@@ -88,7 +88,7 @@ I’ve completed 12 of the 14 featured projects. JoyLava is in public preview an
 
 | Websites | What it does | Built with |
 | :--- | :--- | :--- |
-| 🔒 **[JoyLava](https://joylava.com/tr)**<br><img src="./activity/joylava.svg?v=4e156a3a7bb79c612cb2a2bf" alt="Last updated 27 Dec 2026 at 20:45 (UTC+3)" title="Last updated 27 Dec 2026 at 20:45 (UTC+3)" width="135" /> | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
+| 🔒 **[JoyLava](https://joylava.com/tr)**<br><img src="./activity/joylava.svg?v=086a16c11f66c524e80a475e" alt="Last updated 28 Dec 2026 at 09:55 (UTC+3)" title="Last updated 28 Dec 2026 at 09:55 (UTC+3)" width="135" /> | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
 | 🔒 **enesgurdag.com**<br><img src="./activity/portfolio.svg?v=f040483798609b22621aaea5" alt="Last updated 26 Dec 2026 at 13:52 (UTC+3)" title="Last updated 26 Dec 2026 at 13:52 (UTC+3)" width="135" /> | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
 | 🔒 **AMORCADE Games**<br><img src="./activity/amorcade.svg?v=eccf7583c2ecff3458706637" alt="Last updated 22 Dec 2026 at 16:28 (UTC+3)" title="Last updated 22 Dec 2026 at 16:28 (UTC+3)" width="135" /> | The website introduces Save the Queen and explains how to personalize the game. | Next.js, TypeScript |
 | 🔒 **dytcanangurdag.com**<br><img src="./activity/dietitian.svg?v=f2a76fdfc30addfcf12e9861" alt="Last updated 07 Sept 2026 at 12:33 (UTC+3)" title="Last updated 07 Sept 2026 at 12:33 (UTC+3)" width="135" /> | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
