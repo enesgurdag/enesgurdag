@@ -30,7 +30,7 @@
 
 <!-- portfolio:begin -->
 <p>
-  <img src="./activity/overview.svg?v=23d54fcb0b6dcff38c47ebff" alt="Latest update · TAHUD · 27 Dec 2026 at 23:08 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
+  <img src="./activity/overview.svg?v=8ad048fb7456c683060be8c4" alt="Latest update · TAHUD · 28 Dec 2026 at 02:06 (UTC+3). 5 of 14 projects updated in the last seven days." width="98.5%" />
 </p>
 <!-- project:drive:54987619690e0dc2beb460a7 -->
 <!-- project:ar:2ebc61c6ac308da1f67743d5 -->
@@ -79,7 +79,7 @@ I’ve completed 12 of the 14 featured projects. JoyLava is in public preview an
 
 | Games & apps | What it does | Built with |
 | :--- | :--- | :--- |
-| 🔒 **TAHUD**<br><img src="./activity/tahud.svg?v=06d51a3fdb6600a88195e8f9" alt="Last updated 27 Dec 2026 at 23:08 (UTC+3)" title="Last updated 27 Dec 2026 at 23:08 (UTC+3)" width="135" /> | An Android meal tracking prototype with a live camera preview and tested permission flows. Food recognition is in development. | Kotlin, Jetpack Compose, CameraX |
+| 🔒 **TAHUD**<br><img src="./activity/tahud.svg?v=7b49abcc840da55de01e4749" alt="Last updated 28 Dec 2026 at 02:06 (UTC+3)" title="Last updated 28 Dec 2026 at 02:06 (UTC+3)" width="135" /> | An Android meal tracking prototype with a live camera preview and tested permission flows. Food recognition is in development. | Kotlin, Jetpack Compose, CameraX |
 | **[FormaVita](https://github.com/enesgurdag/formavita-app)**<br><img src="./activity/formavita.svg?v=637a0d4d9a49d9a8fba36ab9" alt="Last updated 10 Sept 2026 at 19:33 (UTC+3)" title="Last updated 10 Sept 2026 at 19:33 (UTC+3)" width="135" /> | A mobile app for appointments, client notes and payments. **Awaiting launch.** | React Native, Expo, TypeScript |
 | 🔒 **KCalCenter**<br><img src="./activity/kcal.svg?v=f4bd0f858026f609c32bf37f" alt="Last updated 19 Sept 2026 at 22:08 (UTC+3)" title="Last updated 19 Sept 2026 at 22:08 (UTC+3)" width="135" /> | A web and mobile platform for finding dietitians in Türkiye. **Awaiting launch.** | Next.js, NestJS, React Native |
 | 🔒 **Save the Queen**<br><img src="./activity/queen.svg?v=16b559fef0f235031f1f30de" alt="Last updated 23 Dec 2026 at 14:53 (UTC+3)" title="Last updated 23 Dec 2026 at 14:53 (UTC+3)" width="135" /> | A pixel art adventure that turns a personalized rescue mission into a gift. | Godot, GDScript |
