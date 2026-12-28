@@ -24,7 +24,7 @@ const projects = [
 const hash = text => createHash('sha256').update(text).digest('hex').slice(0,24);
 
 const owner = 'enesgurdag';
-// Projects created before automatic discovery keep their curated visibility.
+// Unlisted older projects join on their next push without revealing private names.
 const since = Date.parse('2026-12-26T00:00:00+03:00');
 
 // Fetch every page, not just the first page containing the featured projects.
@@ -62,8 +62,9 @@ function inventory(readme,repos) {
     if (key) {
       assert(!known.has(key),'Conflicting featured repository.');
       known.set(key,r);
-    } else if (r.created>=since) {
-      extra.push({...r,key:'repo-'+r.id});
+    } else if (r.created>=since || r.pushed>=since) {
+      const name = r.created<since && !r.public ? 'Private project' : r.name;
+      extra.push({...r,name,key:'repo-'+r.id});
     }
   }
   const featured = projects.map(([key,name])=>{
@@ -284,6 +285,16 @@ function check(readme) {
   assert.notEqual(updated.get('languages.svg'),next.get('languages.svg'));
   assert.equal(updated.get('activity/ar.svg'),first.get('activity/ar.svg'));
   assert.deepEqual(render(updated.get('README.md'),sample,now),first);
+  // An update to a pre-discovery project must reach the overview too.
+  const olderPrivate={...previous,name:'hidden-legacy-name',public:false,pushed:now+9000};
+  const olderPublic={...previous,id:hash('previous-public'),name:'older-public',public:true,pushed:now+8000};
+  assert.deepEqual(render(md,[...sample,{...olderPrivate,language:null,pushed:since-1}],now),first);
+  const all=render(md,[...sample,olderPrivate,olderPublic],now+9000);
+  assert(all.get('README.md').includes('Latest update · Private project'));
+  assert(all.get('README.md').includes('https://github.com/enesgurdag/older-public'));
+  assert(all.get('activity/overview.svg').includes('older-public'));
+  assert(![...all.values()].some(content=>content.includes(olderPrivate.name)));
+  assert.deepEqual(render(all.get('README.md'),[olderPublic,...sample,olderPrivate],now+9000),all);
   console.log('Passed discovery, privacy, empty repo, language change, weekly activity and repeat-run tests.');
 }
 
