@@ -63,7 +63,7 @@ function inventory(readme,repos) {
       assert(!known.has(key),'Conflicting featured repository.');
       known.set(key,r);
     } else if (r.created>=since || r.pushed>=since) {
-      const name = r.created<since && !r.public ? 'Private project' : r.name;
+      const name = r.public ? r.name : 'Private project';
       extra.push({...r,name,key:'repo-'+r.id});
     }
   }
@@ -273,8 +273,8 @@ function check(readme) {
   const open={name:'public-kit',id:hash('open'),created:now+1000,pushed:now+2000,language:'Rust',public:true};
   const repos=[...sample,previous,open,empty];
   const next=render(md,repos,now+5000), page=next.get('README.md');
-  assert(page.includes('🔒 <strong>example_kit</strong>') && !page.includes('/example_kit'));
-  assert(page.includes('Not detected yet') && page.includes('Latest update · example_kit'));
+  assert(page.includes('🔒 <strong>Private project</strong>') && !page.includes('example_kit'));
+  assert(page.includes('Not detected yet') && page.includes('Latest update · Private project'));
   assert(page.includes('https://github.com/enesgurdag/public-kit'));
   assert(!page.includes('earlier-example') && !page.includes('undefined'));
   assert(page.includes('Go 1') && page.includes('Rust 1'));
@@ -282,9 +282,14 @@ function check(readme) {
   empty.language='Rust'; empty.pushed=now+6000;
   const updated=render(page,repos,now+6000);
   assert(updated.get('README.md').includes('Rust 2'));
+  assert(![...updated.values()].some(content=>content.includes(empty.name)));
   assert.notEqual(updated.get('languages.svg'),next.get('languages.svg'));
   assert.equal(updated.get('activity/ar.svg'),first.get('activity/ar.svg'));
   assert.deepEqual(render(updated.get('README.md'),sample,now),first);
+  const madePublic={...empty,public:true};
+  const publicAgain=render(updated.get('README.md'),[...sample,previous,madePublic,open],now+7000);
+  assert(publicAgain.get('README.md').includes('https://github.com/enesgurdag/'+encodeURIComponent(madePublic.name)));
+  assert([...publicAgain.values()].some(content=>content.includes(madePublic.name)));
   // An update to a pre-discovery project must reach the overview too.
   const olderPrivate={...previous,name:'hidden-legacy-name',public:false,pushed:now+9000};
   const olderPublic={...previous,id:hash('previous-public'),name:'older-public',public:true,pushed:now+8000};
