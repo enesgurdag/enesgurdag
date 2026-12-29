@@ -1,0 +1,1 @@
+{ "functions": { "api/push.mjs": { "maxDuration": 10 } } }

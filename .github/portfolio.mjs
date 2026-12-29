@@ -304,6 +304,7 @@ if (!process.argv.includes('--test')) {
   const token=process.env.PORTFOLIO_TOKEN;
   if (!token) throw Error('Missing read-only metadata token. Keeping last complete profile.');
   const repos=await fetchRepos(token);
+  console.log('Read metadata for '+repos.length+' source repositories.');
   const output=render(original,repos,Date.now());
   mkdirSync('activity',{recursive:true});
   for (const [path,data] of output) writeFileSync(path,data);
