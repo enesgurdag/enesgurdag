@@ -58,7 +58,7 @@
 
 <p>
   <img align="top" src="https://github-readme-stats.vercel.app/api/top-langs?username=enesgurdag&amp;layout=compact&amp;locale=en&amp;card_width=330" alt="Most used languages in my public repositories" width="40%" />
-  <img align="top" src="./github-stats.svg?v=109f9dda41626940216266ea" alt="Enes Gürdağ’s GitHub stats" width="58%" />
+  <img align="top" src="./github-stats.svg?v=739a6d3d317fea00d43627b8" alt="Enes Gürdağ’s GitHub stats" width="58%" />
 </p>
 
 </details>
