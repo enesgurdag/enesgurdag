@@ -58,3 +58,42 @@ const responses=await Promise.all([POST(event('push',retry)),POST(event('push',r
 assert.deepEqual(responses.map(r=>r.status),[202,202]);
 assert.equal(calls.length,before+1);
 console.log('Passed signed ping, raw body, repo isolation, owner, loop, branch, tag, limited scope and API failure tests.');
+
+process.env.EVENTS_WEBHOOK_SECRET = 'test-events-only';
+process.env.EVENTS_INSTALLATION_ID = '800';
+process.env.DIRECT_REPOSITORY_IDS = '456,101';
+const installation = {id:800};
+const created = {action:'created',installation,repository:{...repo,id:45,private:true,name:'hidden-project'}};
+const initialPush = {...data,installation,repository:created.repository,ref:'refs/heads/main'};
+async function appEvent(type,payload,suffix='') {
+  const body = JSON.stringify(payload);
+  const sig = createHmac('sha256',process.env.EVENTS_WEBHOOK_SECRET).update(body).digest('hex');
+  return POST(new Request('https://example.invalid/api/push',{
+    method:'POST', body:body+suffix, headers:{'x-hub-signature-256':'sha256='+sig,'x-github-event':type},
+  }));
+}
+const start = calls.length;
+assert.equal((await appEvent('ping',{zen:'Hello'})).status,204);
+assert.equal((await appEvent('installation',{installation,action:'created'})).status,204);
+assert.equal((await appEvent('push',{...data,installation})).status,204);
+assert.equal((await appEvent('repository',{...created,action:'edited'})).status,204);
+assert.equal((await appEvent('repository',created,' ')).status,403);
+assert.equal((await appEvent('push',{...initialPush,installation:{id:999}})).status,403);
+assert.equal((await appEvent('push',data)).status,403);
+assert.equal((await appEvent('push',{...initialPush,repository:{...repo,owner:{id:1}}})).status,403);
+assert.equal((await POST(event('repository',created))).status,422);
+for (const other of [{id:1508602664},{fork:true}]) {
+  const repository = {...repo,...other};
+  assert.equal((await appEvent('push',{...initialPush,repository})).status,204);
+  assert.equal((await appEvent('repository',{...created,repository})).status,204);
+}
+assert.equal(calls.length,start);
+for (const [type,payload] of [['repository',created],['push',initialPush],['repository',{...created,action:'privatized'}]]) {
+  const res = await appEvent(type,payload);
+  assert.equal(res.status,202);
+  assert.equal(res.headers.get('x-profile-run-id'),'1');
+}
+assert.equal((await appEvent('push',initialPush)).status,202);
+assert.equal((await POST(event('push',{...data,after:'direct-only'}))).status,202);
+assert.deepEqual(calls.slice(start),Array(4).fill(calls[1]));
+console.log('Passed new repository, first push, visibility, installation, profile, fork and duplicate route tests.');

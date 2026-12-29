@@ -41,13 +41,20 @@ async function installationToken() {
   return result.token;
 }
 
-function valid(data, raw, signature) {
+function sender(data, raw, signature) {
+  if (!/^sha256=[a-f0-9]{64}$/.test(signature)) return null;
+  const supplied = Buffer.from(signature.slice(7), 'hex');
+  const matches = secret => timingSafeEqual(createHmac('sha256', secret).update(raw).digest(), supplied);
+  const { EVENTS_WEBHOOK_SECRET, SIGNING_ROOT } = process.env;
+  if (EVENTS_WEBHOOK_SECRET && matches(EVENTS_WEBHOOK_SECRET)) return 'app';
   const id = data?.repository?.id;
-  if (!Number.isSafeInteger(id) || !/^sha256=[a-f0-9]{64}$/.test(signature)) return false;
-  const perRepo = createHmac('sha256', process.env.SIGNING_ROOT).update('repo:'+id).digest('hex');
-  const expected = createHmac('sha256', perRepo).update(raw).digest();
-  return timingSafeEqual(expected, Buffer.from(signature.slice(7), 'hex'));
+  if (!Number.isSafeInteger(id) || !SIGNING_ROOT) return null;
+  const perRepo = createHmac('sha256', SIGNING_ROOT).update('repo:'+id).digest('hex');
+  return matches(perRepo) ? 'direct' : null;
 }
+
+const ignored = () => new Response(null,{status:204});
+const forbidden = () => new Response(null,{status:403});
 
 // Suppress immediate duplicate deliveries on the same warm instance.
 // GitHub Actions also serializes and rechecks actual metadata before publishing.
@@ -67,16 +74,33 @@ async function trigger() {
 }
 
 export async function POST(request) {
-  if (!process.env.SIGNING_ROOT) return new Response(null,{status:503});
+  if (!process.env.SIGNING_ROOT && !process.env.EVENTS_WEBHOOK_SECRET) return new Response(null,{status:503});
   const raw = Buffer.from(await request.arrayBuffer());
   let data;
   try { data = JSON.parse(raw); } catch { return new Response(null,{status:400}); }
-  if (!valid(data, raw, request.headers.get('x-hub-signature-256'))) return new Response(null,{status:403});
-  const repo = data.repository;
-  if (repo.owner?.id !== owner || repo.id === profile || repo.fork !== false) return new Response(null,{status:403});
+  const source = sender(data, raw, request.headers.get('x-hub-signature-256'));
+  if (!source) return forbidden();
   const event = request.headers.get('x-github-event');
-  if (event==='ping') return new Response(null,{status:204});
-  if (event!=='push' || !/^refs\/(heads|tags)\//.test(data.ref) || !data.after) return new Response(null,{status:422});
+  const fromApp = source === 'app';
+  if (fromApp) {
+    // GitHub sends the application ping before it has an installation.
+    if (event === 'ping') return ignored();
+    const id = data?.installation?.id;
+    if (!Number.isSafeInteger(id) || String(id) !== process.env.EVENTS_INSTALLATION_ID) return forbidden();
+    if (event === 'installation' || event === 'installation_repositories') return ignored();
+  }
+  const repo = data?.repository;
+  if (!Number.isSafeInteger(repo?.id) || repo.owner?.id !== owner) return forbidden();
+  if (repo.id === profile || repo.fork !== false) return fromApp ? ignored() : forbidden();
+  if (event === 'ping') return ignored();
+  if (fromApp && event === 'repository') {
+    if (!['created','renamed','privatized','publicized','deleted','transferred'].includes(data.action)) return ignored();
+  } else {
+    if (event !== 'push' || !/^refs\/(heads|tags)\//.test(data.ref) || !data.after) return new Response(null,{status:422});
+    // Dedicated hooks already dispatch these pushes, even on a different instance.
+    const direct = (process.env.DIRECT_REPOSITORY_IDS || '').split(',');
+    if (fromApp && direct.includes(String(repo.id))) return ignored();
+  }
   // Only the fixed destination and branch are sent to the public workflow.
   const key = createHash('sha256').update(raw).digest('hex');
   const now = Date.now();
