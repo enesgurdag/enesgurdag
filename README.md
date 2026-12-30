@@ -30,7 +30,7 @@
 
 <!-- portfolio:begin -->
 <p>
-  <img src="./activity/overview.svg?v=cfcf18309898f6c209d77fbb" alt="Latest update · Safe Drive VR Istanbul · 30 Dec 2026 at 23:49 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
+  <img src="./activity/overview.svg?v=683e17c264ed301803cc5416" alt="Latest update · dytcanangurdag.com · 31 Dec 2026 at 00:29 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
 </p>
 <!-- project:drive:54987619690e0dc2beb460a7 -->
 <!-- project:ar:2ebc61c6ac308da1f67743d5 -->
@@ -73,7 +73,7 @@ I’ve completed 12 of the 14 featured projects. JoyLava is in public preview an
 
 | Simulation & AR | What it does | Built with |
 | :--- | :--- | :--- |
-| 🔒 **Safe Drive VR Istanbul**<br><img src="./activity/drive.svg?v=0a6c4e1168d134ee51b5d28f" alt="Last updated 30 Dec 2026 at 23:49 (UTC+3)" title="Last updated 30 Dec 2026 at 23:49 (UTC+3)" width="135" /> | Drive through Istanbul in a VR or desktop simulation with force feedback on a Logitech G29 wheel. | Unity, C# |
+| 🔒 **Safe Drive VR Istanbul**<br><img src="./activity/drive.svg?v=db2c9576515c67b1cbb14da0" alt="Last updated 30 Dec 2026 at 23:49 (UTC+3)" title="Last updated 30 Dec 2026 at 23:49 (UTC+3)" width="135" /> | Drive through Istanbul in a VR or desktop simulation with force feedback on a Logitech G29 wheel. | Unity, C# |
 | 🔒 **Kuyumcu AR**<br><img src="./activity/ar.svg?v=47f063a2a9d09d365626180b" alt="Last updated 19 Nov 2026 at 00:15 (UTC+3)" title="Last updated 19 Nov 2026 at 00:15 (UTC+3)" width="135" /> | Try on virtual necklaces and bracelets that follow your movements. | Unity, C#, AR |
 | 🔒 **Tower Crane Simulator**<br><img src="./activity/crane.svg?v=22450182307fcbf6cd9a1512" alt="Last updated 01 Nov 2026 at 13:23 (UTC+3)" title="Last updated 01 Nov 2026 at 13:23 (UTC+3)" width="135" /> | Practice operating a tower crane in a simulated 3D environment. | Unity, C# |
 
@@ -91,7 +91,7 @@ I’ve completed 12 of the 14 featured projects. JoyLava is in public preview an
 | 🔒 **[JoyLava](https://joylava.com/tr)**<br><img src="./activity/joylava.svg?v=24c3d5771f9898d746cc7b9f" alt="Last updated 30 Dec 2026 at 22:02 (UTC+3)" title="Last updated 30 Dec 2026 at 22:02 (UTC+3)" width="135" /> | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
 | 🔒 **enesgurdag.com**<br><img src="./activity/portfolio.svg?v=f040483798609b22621aaea5" alt="Last updated 26 Dec 2026 at 13:52 (UTC+3)" title="Last updated 26 Dec 2026 at 13:52 (UTC+3)" width="135" /> | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
 | 🔒 **AMORCADE Games**<br><img src="./activity/amorcade.svg?v=048bf598839a6ac6747ef9c9" alt="Last updated 29 Dec 2026 at 12:21 (UTC+3)" title="Last updated 29 Dec 2026 at 12:21 (UTC+3)" width="135" /> | The website introduces Save the Queen and explains how to personalize the game. | Next.js, TypeScript |
-| 🔒 **dytcanangurdag.com**<br><img src="./activity/dietitian.svg?v=faf0379d9692909f016b841d" alt="Last updated 30 Dec 2026 at 23:43 (UTC+3)" title="Last updated 30 Dec 2026 at 23:43 (UTC+3)" width="135" /> | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
+| 🔒 **dytcanangurdag.com**<br><img src="./activity/dietitian.svg?v=6183842a9dc0d82488359f2c" alt="Last updated 31 Dec 2026 at 00:29 (UTC+3)" title="Last updated 31 Dec 2026 at 00:29 (UTC+3)" width="135" /> | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
 | **[GitHub Pages](https://github.com/enesgurdag/enesgurdag.github.io)**<br><img src="./activity/pages.svg?v=733923b3675aa35c88ce15ee" alt="Last updated 14 May 2020 at 02:25 (UTC+3)" title="Last updated 14 May 2020 at 02:25 (UTC+3)" width="135" /> | An educational site about fast charging for electric vehicles, with a station map link. | HTML, CSS, PHP |
 
 <sub>[Profile source](https://github.com/enesgurdag/enesgurdag) · Markdown and SVG</sub>
