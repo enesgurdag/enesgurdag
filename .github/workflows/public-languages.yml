@@ -1,0 +1,239 @@
+name: Refresh public languages
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/public-languages.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '14 4 * * *'
+
+# Share the README lock with the portfolio and GitHub Stats workflows.
+concurrency:
+  group: portfolio-activity
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.repository == 'enesgurdag/enesgurdag' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the current profile on main
+        run: |
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --quiet --depth=1 origin refs/heads/main
+          git checkout --quiet --detach FETCH_HEAD
+
+      - name: Generate the public language card and expand its section
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, re, subprocess
+          from collections import Counter
+          from html import escape
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          readme = Path('README.md')
+          card = Path('public-languages.svg')
+          if readme.is_symlink() or card.is_symlink():
+              raise SystemExit('Expected regular files.')
+          md = readme.read_bytes().decode('utf-8')
+          section = re.compile(
+              r'<details(?:\s+open(?:="(?:open|)")?)?\s*>'
+              r'(?P<body>\s*<summary>\s*Public repositories only\s*·\s*GitHub stats and languages by code size\s*</summary>(?:(?!</details>).)*)'
+              r'</details>', re.S)
+          matches = list(section.finditer(md))
+          if len(matches) != 1:
+              raise SystemExit('Could not identify exactly one public stats section.')
+          match = matches[0]
+          body = match['body']
+          image = re.compile(r'<img\b(?=[^>]*\balt="Most used languages in my public repositories")[^>]*>')
+          tags = list(image.finditer(body))
+          if len(tags) != 1:
+              raise SystemExit('Could not identify exactly one public languages image.')
+          tag = tags[0]
+          src = re.compile(r'\bsrc="([^"]+)"')
+          sources = src.findall(tag[0])
+          if len(sources) != 1 or not sources[0].startswith((
+                  'https://github-readme-stats.vercel.app/api/top-langs', './public-languages.svg')):
+              raise SystemExit('Unexpected card source. No changes made.')
+          if card.exists() and not sources[0].startswith('./public-languages.svg'):
+              raise SystemExit('Refusing to overwrite an unrelated image.')
+
+          # GitHub reports bytes by language. No code, file contents or private
+          # repositories are requested. Abort on incomplete or inconsistent data.
+          def github(endpoint):
+              return json.loads(subprocess.check_output(
+                  ['gh', 'api', endpoint], timeout=55))
+
+          totals, seen = Counter(), set()
+          number = 1
+          while True:
+              page = github(f'users/enesgurdag/repos?type=owner&sort=full_name&per_page=100&page={number}')
+              if not isinstance(page, list):
+                  raise SystemExit('Invalid repository data.')
+              for repo in page:
+                  if (repo['owner']['login'].lower() != 'enesgurdag' or
+                      repo['private'] is not False or repo['visibility'] != 'public' or
+                      repo['fork'] is not False):
+                      continue
+                  name = repo['name']
+                  if not re.fullmatch(r'[a-zA-Z0-9_.-]+', name) or name in ('.','..') or name in seen:
+                      raise SystemExit('Invalid or duplicate repository.')
+                  seen.add(name)
+                  languages = github(f'repos/enesgurdag/{name}/languages')
+                  if not languages and repo.get('language'):
+                      raise SystemExit('Missing language breakdown. Keeping the previous card.')
+                  for lang, size in languages.items():
+                      if type(size) is not int or size < 0 or not lang:
+                          raise SystemExit('Invalid language breakdown. Keeping the previous card.')
+                      if size:
+                          totals[lang] += size
+              if len(page) < 100:
+                  break
+              number += 1
+          total = sum(totals.values())
+          if not total:
+              raise SystemExit('Empty language data. Keeping the previous card.')
+
+          entries = sorted(totals.items(), key=lambda p: (-p[1], p[0]))
+          if len(entries) > 6:
+              entries[5:] = [('Other', sum(size for _, size in entries[5:]))]
+          colors = {
+              'TypeScript':'#3178c6', 'JavaScript':'#d8a000', 'HTML':'#e34c26',
+              'Hack':'#878787', 'PHP':'#4f5d95', 'CSS':'#663399', 'C++':'#f34b7d',
+              'C#':'#178600', 'Kotlin':'#a97bff', 'GDScript':'#355570',
+              'Python':'#3572a5', 'Swift':'#f05138', 'Other':'#8c959f'}
+          fallbacks = ['#3268af','#e17c36','#348069','#8759a5','#ae4769','#637384']
+          names = [escape(name) + ' ' + f'{size / total:.2%}' for name, size in entries]
+          svg = [
+              '<svg xmlns="http://www.w3.org/2000/svg" width="330" height="165" viewBox="0 0 330 165" role="img" aria-labelledby="title desc">',
+              '<title id="title">Most Used Languages</title>',
+              '<desc id="desc">Public repositories by code size · ' + ', '.join(names) + '</desc>',
+              '<rect x=".5" y=".5" width="329" height="164" rx="5" fill="#fff" stroke="#e4e2e2"/>',
+              '<clipPath id="bar"><rect x="21" y="51" width="288" height="9" rx="4.5"/></clipPath>',
+              '<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">',
+              '<text x="21" y="32" font-size="18" font-weight="700" fill="#2f80ed">Most Used Languages</text>'
+          ]
+          offset = 0
+          for i, (name, size) in enumerate(entries):
+              fill = colors.get(name, fallbacks[i])
+              x, y = 21 + 149 * (i // 3), 88 + 24 * (i % 3)
+              left = 21 + 288 * offset / total
+              offset += size
+              width = 21 + 288 * offset / total - left
+              fit = ' textLength="121" lengthAdjust="spacingAndGlyphs"' if len(names[i]) > 18 else ''
+              svg.extend([
+                  f'<rect clip-path="url(#bar)" x="{left:.4f}" y="51" width="{width:.4f}" height="9" fill="{fill}"/>',
+                  f'<circle cx="{x+5}" cy="{y-4}" r="5" fill="{fill}"/>',
+                  f'<text x="{x+16}" y="{y}" font-size="12" font-weight="500" fill="#24292f"{fit}>{names[i]}</text>'
+              ])
+          data = ('\n'.join(svg + ['</g></svg>', ''])).encode('utf-8')
+          ET.fromstring(data)
+          version = hashlib.sha256(data).hexdigest()[:24]
+          updated_img = src.sub(f'src="./public-languages.svg?v={version}"', tag[0])
+          body = body[:tag.start()] + updated_img + body[tag.end():]
+          new = md[:match.start()] + '<details open>' + body + '</details>' + md[match.end():]
+          card.write_bytes(data)
+          readme.write_bytes(new.encode('utf-8'))
+          PY
+
+      - name: Publish the card and README together only if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- README.md public-languages.svg
+          if git diff --cached --quiet; then
+            echo 'The public languages section is current.'
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Show public stats by default and refresh public language breakdown'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+
+      # Check the visitor-facing profile once after installation or a manual run.
+      # No credentials are sent to the profile or image server.
+      - name: Verify the public Overview and its language chart
+        if: github.event_name != 'schedule'
+        timeout-minutes: 3
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          from http.client import HTTPException
+          import os, time
+
+          profile = 'https://github.com/enesgurdag'
+          expected = Path('public-languages.svg').read_bytes()
+          summary = Path(os.environ['GITHUB_STEP_SUMMARY'])
+
+          class Profile(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.expanded = []
+                  self.matches = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == 'details':
+                      self.expanded.append('open' in attrs)
+                  if tag == 'img' and attrs.get('alt') == 'Most used languages in my public repositories':
+                      self.matches.append((bool(self.expanded) and all(self.expanded), attrs.get('src', '')))
+
+              def handle_endtag(self, tag):
+                  if tag == 'details' and self.expanded:
+                      self.expanded.pop()
+
+          def fetch(url):
+              parsed = urlsplit(url)
+              if parsed.scheme != 'https' or parsed.netloc not in {
+                  'github.com', 'raw.githubusercontent.com', 'camo.githubusercontent.com'}:
+                  raise ValueError('Unexpected public image host.')
+              req = Request(url, headers={'User-Agent': 'enesgurdag-profile-check', 'Cache-Control': 'no-cache'})
+              with urlopen(req, timeout=8) as res:
+                  return res.headers.get_content_type(), res.read(3000000)
+
+          def check():
+              page = Profile()
+              page.feed(fetch(profile)[1].decode('utf-8'))
+              page.close()
+              if len(page.matches) != 1:
+                  raise ValueError('The public language image was not uniquely identified.')
+              opened, source = page.matches[0]
+              if not opened:
+                  raise ValueError('The language section is not open on first load.')
+              if not source:
+                  raise ValueError('The language image has no source.')
+              mime, image = fetch(urljoin(profile, source))
+              if mime != 'image/svg+xml' or image != expected:
+                  raise ValueError('The published image does not match the new SVG.')
+
+          for delay in (0, 5, 10, 20, 30):
+              time.sleep(delay)
+              try:
+                  check()
+              except (HTTPError, URLError, HTTPException, OSError, ValueError) as exc:
+                  reason = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+                  print('Public profile check pending:', reason)
+              else:
+                  summary.write_text('### [Public Overview](https://github.com/enesgurdag)\n'
+                                     '- The language section is open on first load.\n'
+                                     '- The image matches the generated SVG.\n')
+                  print('PASS: Overview is expanded and the published language image matches.')
+                  break
+          else:
+              summary.write_text('Publication could not be verified. ' + reason + '\n')
+              raise SystemExit(reason)
+          PY
