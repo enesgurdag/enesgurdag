@@ -53,11 +53,11 @@
   <img align="top" src="https://streak-stats.demolab.com/?user=enesgurdag&amp;ring=2F80ED&amp;fire=F97316&amp;currStreakLabel=2F80ED" alt="Total contributions and current and longest contribution streaks" width="58.5%" />
 </p>
 
-<details>
+<details open>
 <summary>Public repositories only · GitHub stats and languages by code size</summary>
 
 <p>
-  <img align="top" src="https://github-readme-stats.vercel.app/api/top-langs?username=enesgurdag&amp;layout=compact&amp;locale=en&amp;card_width=330" alt="Most used languages in my public repositories" width="40%" />
+  <img align="top" src="./public-languages.svg?v=2a3f4fba6ede5261d854dab5" alt="Most used languages in my public repositories" width="40%" />
   <img align="top" src="./github-stats.svg?v=739a6d3d317fea00d43627b8" alt="Enes Gürdağ’s GitHub stats" width="58%" />
 </p>
 
