@@ -58,7 +58,7 @@
 
 <p>
   <img align="top" src="./public-languages.svg?v=2a3f4fba6ede5261d854dab5" alt="Most used languages in my public repositories" width="40%" />
-  <img align="top" src="./github-stats.svg?v=739a6d3d317fea00d43627b8" alt="Enes Gürdağ’s GitHub stats" width="58%" />
+  <img align="top" src="./github-stats.svg?v=843524e18b956ff10f81211f" alt="Enes Gürdağ’s GitHub stats" width="58%" />
 </p>
 
 </details>
