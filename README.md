@@ -30,7 +30,7 @@
 
 <!-- portfolio:begin -->
 <p>
-  <img src="./activity/overview.svg?v=e69466194588a1bab1f09deb" alt="Latest update · JoyLava · 02 Jan 2027 at 20:04 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
+  <img src="./activity/overview.svg?v=5ffb9dc36f12a1af32351c6b" alt="Latest update · JoyLava · 02 Jan 2027 at 20:15 (UTC+3). 6 of 14 projects updated in the last seven days." width="98.5%" />
 </p>
 <!-- project:drive:54987619690e0dc2beb460a7 -->
 <!-- project:ar:2ebc61c6ac308da1f67743d5 -->
@@ -88,7 +88,7 @@ I’ve completed 12 of the 14 featured projects. JoyLava is in public preview an
 
 | Websites | What it does | Built with |
 | :--- | :--- | :--- |
-| 🔒 **[JoyLava](https://joylava.com/tr)**<br><img src="./activity/joylava.svg?v=2e6a5ad9ad63ef8da04de58f" alt="Last updated 02 Jan 2027 at 20:04 (UTC+3)" title="Last updated 02 Jan 2027 at 20:04 (UTC+3)" width="135" /> | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
+| 🔒 **[JoyLava](https://joylava.com/tr)**<br><img src="./activity/joylava.svg?v=4b3aaa031434f1a7d1127058" alt="Last updated 02 Jan 2027 at 20:15 (UTC+3)" title="Last updated 02 Jan 2027 at 20:15 (UTC+3)" width="135" /> | Explore PC games in Turkish, English or Arabic. Take a three-question quiz, save favorites and try the checkout demo. **Public preview.** | TypeScript, Next.js, React, Node.js, Supabase |
 | 🔒 **enesgurdag.com**<br><img src="./activity/portfolio.svg?v=5ac24308f39a520c8745077d" alt="Last updated 02 Jan 2027 at 16:26 (UTC+3)" title="Last updated 02 Jan 2027 at 16:26 (UTC+3)" width="135" /> | My personal portfolio uses interactive 3D graphics to showcase software projects. | React, Three.js, TypeScript |
 | 🔒 **AMORCADE Games**<br><img src="./activity/amorcade.svg?v=048bf598839a6ac6747ef9c9" alt="Last updated 29 Dec 2026 at 12:21 (UTC+3)" title="Last updated 29 Dec 2026 at 12:21 (UTC+3)" width="135" /> | The website introduces Save the Queen and explains how to personalize the game. | Next.js, TypeScript |
 | 🔒 **dytcanangurdag.com**<br><img src="./activity/dietitian.svg?v=2bb4219e55eabe9ea9d21de5" alt="Last updated 31 Dec 2026 at 01:16 (UTC+3)" title="Last updated 31 Dec 2026 at 01:16 (UTC+3)" width="135" /> | A multilingual website where dietitian Canan Gürdağ presents her practice and publishes articles. | Next.js, Sanity, TypeScript |
